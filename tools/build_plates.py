@@ -1,13 +1,18 @@
 """Build Bambu Studio plate projects from STLs, reusing the process/printer profile in print-profiles/plate_settings_base.3mf
 and baking in the stock Bambu filament preset (read from the local Bambu Studio install).
-usage: python3 tools/build_plates.py [--filament basic|matte]   (run from the repo root)
-  basic (default) -> projects/        matte -> projects/matte/
+usage: python3 tools/build_plates.py [--printer x1c|a1] [--filament basic|matte]   (run from the repo root)
+  x1c basic (default) -> projects/      x1c matte -> projects/matte/
+  a1 basic -> projects/a1/              a1 matte  -> projects/a1/matte/
+For the A1 the machine preset, the A1 Wave Risers process (print-profiles/wave_risers_petg_a1.json) and the
+A1 filament preset are applied on top of the base project.
 """
 import re, struct, zipfile, math, itertools, os, json, argparse
 import numpy as np
 
-FILAMENTS = {"basic": "Bambu PETG Basic @BBL X1C", "matte": "Bambu PETG Matte @BBL X1C"}
-PRESET_DIR = os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Bambu Studio", "resources", "profiles", "BBL", "filament")
+FILAMENTS = {"basic": "Bambu PETG Basic", "matte": "Bambu PETG Matte"}
+PRINTERS = {"x1c": dict(suffix="@BBL X1C"),        # machine and process come from the base project as they are
+            "a1":  dict(suffix="@BBL A1", machine="Bambu Lab A1 0.4 nozzle", process="print-profiles/wave_risers_petg_a1.json")}
+BBL_DIR = os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Bambu Studio", "resources", "profiles", "BBL")
 PRESET_META = {"type", "name", "inherits", "from", "setting_id", "instantiation", "include", "description",
                "compatible_printers", "compatible_printers_condition", "version", "filament_id"}
 
@@ -59,11 +64,12 @@ def load_preset(name):
     idx = getattr(load_preset, "idx", None)
     if idx is None:
         idx = load_preset.idx = {}
-        for f in os.listdir(PRESET_DIR):
-            if f.endswith(".json"):
-                with open(os.path.join(PRESET_DIR, f), encoding="utf8") as fh:
-                    j = json.load(fh)
-                idx[j.get("name", f[:-5])] = j
+        for d in ("machine", "process", "filament"):
+            for f in os.listdir(os.path.join(BBL_DIR, d)):
+                if f.endswith(".json"):
+                    with open(os.path.join(BBL_DIR, d, f), encoding="utf8") as fh:
+                        j = json.load(fh)
+                    idx[j.get("name", f[:-5])] = j
     j = idx[name]
     out = load_preset(j["inherits"]) if j.get("inherits") else {}
     for inc in j.get("include", []):
@@ -71,9 +77,28 @@ def load_preset(name):
     out.update(j)
     return out
 
-def apply_filament(ps_bytes, preset_name):
+def apply_printer(ps, pr):
+    """Swap the base project's printer and process for another printer's (machine preset + user process preset)."""
+    m = load_preset(pr["machine"])
+    with open(pr["process"], encoding="utf8") as fh:
+        user = json.load(fh)
+    proc = load_preset(user["inherits"])
+    proc.update(user)
+    for src in (m, proc):
+        for k, v in src.items():
+            if k not in PRESET_META and k in ps:
+                ps[k] = v
+    ps["printer_settings_id"] = pr["machine"]
+    ps["print_settings_id"] = user["name"]
+    ps["print_compatible_printers"] = load_preset(user["inherits"]).get("compatible_printers", [pr["machine"]])
+    ps["inherits_group"][0] = user["inherits"]
+    ps["inherits_group"][2] = ""
+    skip = PRESET_META | {"print_settings_id", "print_extruder_id", "print_extruder_variant"}
+    ps["different_settings_to_system"][0] = ";".join(sorted(k for k in user if k not in skip))
+    ps["different_settings_to_system"][2] = ""
+
+def apply_filament(ps, preset_name):
     """Overwrite the filament settings in project_settings.config with a system preset, unmodified."""
-    ps = json.loads(ps_bytes)
     p = load_preset(preset_name)
     variants = p.get("filament_extruder_variant", [])
     vi = variants.index(ps["filament_extruder_variant"][0]) if ps["filament_extruder_variant"][0] in variants else 0
@@ -87,6 +112,12 @@ def apply_filament(ps_bytes, preset_name):
     ps["filament_ids"] = [p["filament_id"]]
     ps["inherits_group"][1] = ""                        # system preset: nothing inherited, nothing changed
     ps["different_settings_to_system"][1] = ""
+
+def project_settings(ps_bytes):
+    ps = json.loads(ps_bytes)
+    if "machine" in PRINTER:
+        apply_printer(ps, PRINTER)
+    apply_filament(ps, FILAMENT)
     return json.dumps(ps, indent=4).encode()
 
 def footprint(mesh, rot):
@@ -119,7 +150,7 @@ def build(name, items, out):
         if not drop(n):
             data = zin.read(n)
             if n == "Metadata/project_settings.config":
-                data = apply_filament(data, FILAMENT)
+                data = project_settings(data)
             zout.writestr(n, data)
     rels, res, build_items, objs, insts, cuts = [], [], [], [], [], []
     for k, (key, cx, cy, rot) in enumerate(items, start=1):
@@ -198,10 +229,12 @@ plates["plate_C_9_ext"] = [("ext", x, y, False) for y in c_ys for x in xs]
 plates["plate_D_1_full"] = [("full", BED / 2, BED / 2, False)]
 
 ap = argparse.ArgumentParser()
+ap.add_argument("--printer", choices=PRINTERS, default="x1c")
 ap.add_argument("--filament", choices=FILAMENTS, default="basic")
 args = ap.parse_args()
-FILAMENT = FILAMENTS[args.filament]
-outdir = "projects" if args.filament == "basic" else f"projects/{args.filament}"
+PRINTER = PRINTERS[args.printer]
+FILAMENT = f"{FILAMENTS[args.filament]} {PRINTER['suffix']}"
+outdir = "/".join(["projects"] + (["a1"] if args.printer == "a1" else []) + (["matte"] if args.filament == "matte" else []))
 os.makedirs(outdir, exist_ok=True)
 print(f"filament: {FILAMENT} -> {outdir}/")
 for name, items in plates.items():

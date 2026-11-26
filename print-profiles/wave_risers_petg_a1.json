@@ -1,0 +1,29 @@
+{
+    "enable_support": "1",
+    "from": "User",
+    "inherits": "0.12mm High Quality @BBL A1",
+    "initial_layer_speed": [
+        "30"
+    ],
+    "inner_wall_speed": [
+        "80"
+    ],
+    "name": "Wave Risers PETG @A1",
+    "outer_wall_speed": [
+        "50"
+    ],
+    "print_extruder_id": [
+        "1"
+    ],
+    "print_extruder_variant": [
+        "Direct Drive Standard"
+    ],
+    "print_settings_id": "Wave Risers PETG @A1",
+    "sparse_infill_density": "60%",
+    "sparse_infill_speed": [
+        "100"
+    ],
+    "support_top_z_distance": "0.3",
+    "version": "2.0.0.91",
+    "wall_loops": "3"
+}
