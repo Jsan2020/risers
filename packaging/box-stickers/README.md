@@ -1,0 +1,23 @@
+# Box stickers: BlueBytes Bedrock V1
+
+Stickers that cover the printed ink on reused 3D-filament boxes.
+
+Avery 18126 (two 8.5" x 5.5" labels per Letter sheet). One sheet covers one box.
+
+| Piece | Size (in) | Where on sheet |
+|---|---|---|
+| Back main | 6.5 x 5.5 | top label |
+| Eco side | 5.0625 x 2 (rotated) | top label |
+| Top | 7.0625 x 2.3125 | bottom label |
+| QR side | 6.5625 x 2.0625 | bottom label |
+| Front | 2.0625 x 1.0625 (rotated) | bottom label |
+| Back strip | 6.5625 x 0.625 | bottom label |
+
+## Run
+```
+pip install -r requirements.txt
+python bluebytes_art.py   # artwork -> output/bluebytes-bedrock-v1-stickers.pdf
+python cut_layout.py      # blank cut lines only
+```
+Print at 100% / Actual size. The back uses `images/bedrock_riser_bw.png` and `images/bedrock_stack_30_bw.png` from this repo.
+`output/filament-box-cut-sheets-halflabels.pdf` is the older 3-label layout for a 7" x 7" back.
