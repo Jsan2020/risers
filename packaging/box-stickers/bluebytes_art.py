@@ -75,13 +75,17 @@ def piece(x,y,w,h,ty,rot,draw):
         c.translate(X,Y);draw(w*I,h*I)
     c.restoreState()
 
-def side(w,h):
+def side(w,h,k=1.0,top=0.3):
+    """side sticker; k scales the content (the long eco side uses a bigger k), top = margin above the title (in)"""
     c.setStrokeColor(BLUE);c.setLineWidth(1.2);c.line(0.35*I,0.1*I,w-0.35*I,0.1*I)   # thin rule instead of a filled bar (less ink)
-    b=title(0.35*I,h-0.3*I,14,26)
-    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",26);c.drawRightString(w-0.35*I,h-0.75*I,"30x")
-    c.setFont("Helvetica",8);c.setFillColor(BLUE);c.drawRightString(w-0.35*I,h-0.95*I,"PIECES")
-    colour(0.35*I,0.3*I,10)                       # colour bottom left, company bottom right, same baseline
-    logo(w-0.35*I,0.3*I,12,"r")
+    b=title(0.35*I,h-top*I,14*k,26*k)
+    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",26*k);c.drawRightString(w-0.35*I,h-top*I-0.45*I*k,"30x")
+    c.setFont("Helvetica",8*k);c.setFillColor(BLUE);c.drawRightString(w-0.35*I,h-top*I-0.65*I*k,"PIECES")
+    colour(0.35*I,0.3*I,10*min(k,1.1))            # colour bottom left, company bottom right, same baseline
+    logo(w-0.35*I,0.3*I,12*k,"r")
+
+def eco_side(w,h):
+    side(w,h,1.3,top=0.15)
 
 def front(w,h):
     title(0.18*I,h-0.15*I,10,20)
@@ -139,7 +143,7 @@ def seal(w,h):
 
 # top label
 piece(0,0,6.5,5.5,0,0,back_main)
-piece(6.5,0,2,5.5,0,1,side)                      # eco side, full label height
+piece(6.5,0,2,5.5,0,1,eco_side)                      # eco side, full label height
 # bottom label: the back strip first, so it sits right under the back main across the label join
 piece(0,0,6.5,1.375,5.5,0,back_strip)            # 0.75 in back-plate extension + 0.625 in band
 piece(0,1.375,7.0625,2.0625,5.5,0,side)          # top
