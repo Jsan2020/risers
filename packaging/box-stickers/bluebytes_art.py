@@ -31,8 +31,8 @@ COLOR_NAME="Arctic White";COLOR_FILL=HexColor("#FFFFFF")
 
 def colour(x,y,size,extra=""):
     """filament-box style colour: a swatch circle (black outline, filled with the colour), then the name; y = text baseline"""
-    r=size*0.62;cy=y+size*0.36
-    c.setStrokeColor(HexColor("#000000"));c.setLineWidth(0.8);c.setFillColor(COLOR_FILL);c.circle(x+r,cy,r,fill=1,stroke=1)
+    r=size*1.24;cy=y+size*0.36
+    c.setStrokeColor(HexColor("#000000"));c.setLineWidth(1.0);c.setFillColor(COLOR_FILL);c.circle(x+r,cy,r,fill=1,stroke=1)
     c.setFillColor(BLUE);c.setFont("Helvetica",size);c.drawString(x+2*r+size*0.4,y,COLOR_NAME+extra)
 def title(x,top,s1,s2):
     """product line ("Bedrock v1.0", blue) over the kind ("Card Risers", navy, big); top = top of the block"""
@@ -67,13 +67,14 @@ def piece(x,y,w,h,ty,rot,draw):
 def side(w,h):
     c.setStrokeColor(BLUE);c.setLineWidth(1.2);c.line(0.35*I,0.1*I,w-0.35*I,0.1*I)   # thin rule instead of a filled bar (less ink)
     b=title(0.35*I,h-0.3*I,14,26)
-    colour(0.35*I,b-0.3*I,10)
+    colour(0.35*I,b-0.42*I,10)
     c.setFillColor(NAVY);c.setFont("Helvetica-Bold",26);c.drawRightString(w-0.35*I,h-0.75*I,"30x")
     c.setFont("Helvetica",8);c.setFillColor(BLUE);c.drawRightString(w-0.35*I,h-0.95*I,"PIECES")
     logo(w-0.35*I,0.3*I,12,"r")
 
 def front(w,h):
     title(0.15*I,h-0.12*I,8,15)
+    colour(0.15*I,0.2*I,7)
     logo(w-0.12*I,0.1*I,7,"r")
 
 def img(name):
@@ -95,8 +96,8 @@ def back_main(w,h):
     bw,bh,gap=1.85*I,1.3*I,0.12*I;by=0.62*I;bx2=w-0.35*I-bw;bx1=bx2-gap-bw
     inset(bx1,by,bw,bh,"bedrock_stack_30_bw.png","Packed stack of 30")
     inset(bx2,by,bw,bh,"bedrock_linked_3_bw.png","Links together")
-    colour(0.4*I,0.58*I,9,"  \u00b7  30 pieces")
-    c.drawString(0.4*I,0.38*I,"Fits a standard Zion case")
+    colour(0.4*I,0.66*I,9,"  \u00b7  30 pieces")
+    c.drawString(0.4*I,0.34*I,"Fits a standard Zion case")
     logo(w-0.35*I,0.3*I,14,"r")
 
 def back_strip(w,h):
