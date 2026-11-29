@@ -17,12 +17,21 @@ def clean(name):
 OUT=os.path.join(HERE,"output","bluebytes-bedrock-v1-stickers.pdf")
 c=canvas.Canvas(OUT,pagesize=letter);c.setTitle("BlueBytes Bedrock V1 box stickers")
 
-def logo(cx,cy,size,align="c"):
+def logo(cx,cy,size,align="c",c1=None,c2=None):
+    """BlueBytes: "Blue" in blue, "Bytes" in navy (c1/c2 override, e.g. on a navy background). align c / l / r at cx"""
     c.setFont("Helvetica-Bold",size)
     w1=c.stringWidth("Blue","Helvetica-Bold",size);w2=c.stringWidth("Bytes","Helvetica-Bold",size)
-    x=cx-(w1+w2)/2 if align=="c" else cx
-    c.setFillColor(BLUE);c.drawString(x,cy,"Blue");c.setFillColor(NAVY);c.drawString(x+w1,cy,"Bytes")
+    x={"c":cx-(w1+w2)/2,"l":cx,"r":cx-w1-w2}[align]
+    c.setFillColor(c1 or BLUE);c.drawString(x,cy,"Blue");c.setFillColor(c2 or NAVY);c.drawString(x+w1,cy,"Bytes")
     return w1+w2
+
+# what's in the box comes first on every sticker; the company name always sits small at the bottom right of the content
+PRODUCT="Bedrock v1.0";KIND="Card Risers"
+def title(x,top,s1,s2):
+    """product line ("Bedrock v1.0", blue) over the kind ("Card Risers", navy, big); top = top of the block"""
+    c.setFillColor(BLUE);c.setFont("Helvetica-Bold",s1);c.drawString(x,top-s1,PRODUCT)
+    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",s2);c.drawString(x,top-s1-0.2*s1-s2*0.95,KIND)
+    return top-s1-0.2*s1-s2*0.95          # baseline of the big line
 
 def poly(pts,fill):
     p=c.beginPath();p.moveTo(*pts[0])
@@ -50,14 +59,15 @@ def piece(x,y,w,h,ty,rot,draw):
 
 def side(w,h):
     c.setFillColor(NAVY);c.rect(0,0,w,0.12*I,fill=1,stroke=0)
-    lw=logo(0.35*I,h-0.75*I,22,"l")
-    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",15);c.drawString(0.35*I,h-1.1*I,"Bedrock V1")
-    c.setFillColor(BLUE);c.setFont("Helvetica",10);c.drawString(0.35*I,h-1.38*I,"Riser  ·  Arctic White")
-    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",26);c.drawRightString(w-0.35*I,h-1.05*I,"30x")
-    c.setFont("Helvetica",8);c.setFillColor(BLUE);c.drawRightString(w-0.35*I,h-1.3*I,"PIECES")
+    b=title(0.35*I,h-0.3*I,14,26)
+    c.setFillColor(BLUE);c.setFont("Helvetica",10);c.drawString(0.35*I,b-0.3*I,"Arctic White")
+    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",26);c.drawRightString(w-0.35*I,h-0.75*I,"30x")
+    c.setFont("Helvetica",8);c.setFillColor(BLUE);c.drawRightString(w-0.35*I,h-0.95*I,"PIECES")
+    logo(w-0.35*I,0.3*I,12,"r")
 
 def front(w,h):
-    logo(w/2,h/2-5,15)
+    title(0.15*I,h-0.12*I,8,15)
+    logo(w-0.12*I,0.1*I,7,"r")
 
 def img(name):
     """cleaned image and its aspect (h / w), read from the file so re-renders with a new size still fit"""
@@ -72,21 +82,21 @@ def inset(bx,by,bw,bh,name,caption):
     c.setFillColor(NAVY);c.setFont("Helvetica-Bold",9);c.drawCentredString(bx+bw/2,by+0.11*I,caption)
 
 def back_main(w,h):
-    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",30);c.drawString(0.4*I,h-0.78*I,"Card Risers")
-    logo(w-0.4*I-c.stringWidth("BlueBytes","Helvetica-Bold",16),h-0.6*I,16,"l")
-    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",10);c.drawRightString(w-0.4*I,h-0.82*I,"Bedrock V1")
-    im,a=img("bedrock_riser_bw.png");rw=5.7*I;rh=rw*a
-    c.drawImage(im,(w-rw)/2,h-1.0*I-rh,rw,rh,mask="auto")
-    bw,bh,gap=1.85*I,1.4*I,0.12*I;by=0.3*I;bx2=w-0.35*I-bw;bx1=bx2-gap-bw
+    b=title(0.4*I,h-0.35*I,18,32)
+    im,a=img("bedrock_riser_bw.png");rw=5.4*I;rh=rw*a
+    c.drawImage(im,(w-rw)/2,b-0.15*I-rh,rw,rh,mask="auto")
+    bw,bh,gap=1.85*I,1.3*I,0.12*I;by=0.62*I;bx2=w-0.35*I-bw;bx1=bx2-gap-bw
     inset(bx1,by,bw,bh,"bedrock_stack_30_bw.png","Packed stack of 30")
     inset(bx2,by,bw,bh,"bedrock_linked_3_bw.png","Links together")
     c.setFillColor(BLUE);c.setFont("Helvetica",9);c.drawString(0.4*I,0.58*I,"Arctic White  \u00b7  30 pieces")
     c.drawString(0.4*I,0.38*I,"Fits a standard Zion case")
+    logo(w-0.35*I,0.3*I,14,"r")
 
 def back_strip(w,h):
     c.setFillColor(NAVY);c.rect(0,0,w,h,fill=1,stroke=0)
     c.setFillColor(HexColor("#FFFFFF"));c.setFont("Helvetica-Bold",11)
     c.drawCentredString(w/2,h/2-4,"Fits a standard Zion case")
+    logo(w-0.3*I,h/2-3.5,10,"r",HexColor("#7FB2F0"),HexColor("#FFFFFF"))   # light on the navy strip
 
 # top label
 piece(0,0,6.5,5.5,0,0,back_main)
