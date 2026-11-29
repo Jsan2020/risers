@@ -26,6 +26,7 @@ Rebuild with `python3 tools/build_plates.py [--printer x1c|a1] [--filament basic
 Plan for a set of 39 full + 13 extensions: 6 x plate A + 5 x plate B (11 plates).
 
 ## Other
+- `images/`: black and white box images (one riser in use, the same with dimensions, a packed stack of 30). Scenes in `images/src/`; rebuild with `python tools/render_images.py` (OpenSCAD + Pillow).
 - `case/`: case v1, side-sliding sleeve for a shingled stack.
 - `hinge-poc/`: print-in-place hinge experiment and notes.
 - `print-profiles/`: `plate_settings_base.3mf` (the Wake v30 slicer project; the plate builder takes its process and printer settings) and `wave_risers_petg_a1.json` (the A1 process preset, used for `projects/a1/`), and older Polymaker PETG profiles (not used; see Filament below).
