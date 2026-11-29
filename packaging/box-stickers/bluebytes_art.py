@@ -77,8 +77,8 @@ def piece(x,y,w,h,ty,rot,draw):
 
 def side(w,h):
     c.setStrokeColor(BLUE);c.setLineWidth(1.2);c.line(0.35*I,0.1*I,w-0.35*I,0.1*I)   # thin rule instead of a filled bar (less ink)
-    b=title(0.35*I,h-0.3*I,14,26)
-    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",26);c.drawRightString(w-0.35*I,h-0.75*I,"30x")
+    b=title(0.35*I,h-(0.3 if h>=2*I else 0.15)*I,14,26)   # less top margin on short stickers so the swatch clears the title
+    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",26);c.drawRightString(w-0.35*I,h-0.75*I,"30")
     c.setFont("Helvetica",8);c.setFillColor(BLUE);c.drawRightString(w-0.35*I,h-0.95*I,"PIECES")
     colour(0.35*I,0.3*I,10)                       # colour bottom left, company bottom right, same baseline
     logo(w-0.35*I,0.3*I,12,"r")
@@ -134,7 +134,7 @@ def back_main(w,h):
     im,a=img("bedrock_riser_bw.png");rw=5.6*I;rh=rw*a
     c.drawImage(im,(w-rw)/2,by+bh+0.08*I,rw,rh,mask="auto")
     b=title(0.4*I,h-0.35*I,18,32)
-    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",32);c.drawRightString(w-m,b,"30x")     # count, top right, on the title's baseline
+    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",32);c.drawRightString(w-m,b,"30")     # count, top right, on the title's baseline
     c.setFont("Helvetica",8);c.setFillColor(BLUE);c.drawRightString(w-m,b-0.2*I,"PIECES")
     inset(m,by,bw,bh,"bedrock_stack_30_bw.png","Packed stack of 30")
     inset(m+bw+gap,by,bw,bh,"bedrock_linked_3_bw.png","Links together")
@@ -157,10 +157,10 @@ def seal(w,h):
     logo(w/2,h/2-3.5,10)
 
 # top label
-piece(0,0,6.5,5.5,0,0,back_main)
-piece(6.5,0,2,6.1875,0,1,side)                   # eco side: from the top of the sheet down to the top of the seal (crosses the label join)
+piece(0,0,6.75,5.5,0,0,back_main)
+piece(6.75,0,1.75,6.1875,0,1,side)                   # eco side: from the top of the sheet down to the top of the seal (crosses the label join)
 # bottom label: the back strip first, so it sits right under the back main across the label join
-piece(0,0,6.5,1.375,5.5,0,back_strip)            # 0.75 in back-plate extension + 0.625 in band
+piece(0,0,6.75,1.375,5.5,0,back_strip)            # 0.75 in back-plate extension + 0.625 in band
 piece(0,1.375,7.0625,2.0625,5.5,0,side)          # top
 piece(0,3.4375,7.0625,2.0625,5.5,0,qr_side)      # QR side, same size as the top: the three fill the bottom label exactly
 piece(7.0625,3.4375,1.4375,2.0625,5.5,1,front)  # fills the corner: right and bottom are the sheet edge, no extra cuts

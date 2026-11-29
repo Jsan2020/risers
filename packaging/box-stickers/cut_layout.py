@@ -2,8 +2,8 @@ import os
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import inch as I
-LA=[("BACK (main)",0,0,6.5,5.5,0),("ECO SIDE",6.5,0,2,6.1875,1)]
-LB=[("BACK (strip)",0,0,6.5,1.375,0),("TOP",0,1.375,7.0625,2.0625,0),
+LA=[("BACK (main)",0,0,6.75,5.5,0),("ECO SIDE",6.75,0,1.75,6.1875,1)]
+LB=[("BACK (strip)",0,0,6.75,1.375,0),("TOP",0,1.375,7.0625,2.0625,0),
     ("QR SIDE",0,3.4375,7.0625,2.0625,0),("FRONT",7.0625,3.4375,1.4375,2.0625,1),
     ("SEAL",7.0625,0.6875,1.4375,2.75,1)]   # strip first: right under BACK (main)
 c=canvas.Canvas(os.path.join(os.path.dirname(os.path.abspath(__file__)),"output","filament-box-1-sheet-per-box-avery18126.pdf"),pagesize=letter)
