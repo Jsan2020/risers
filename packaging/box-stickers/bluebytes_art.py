@@ -83,15 +83,6 @@ def side(w,h):
     colour(0.35*I,0.3*I,10)                       # colour bottom left, company bottom right, same baseline
     logo(w-0.35*I,0.3*I,12,"r")
 
-def eco_side(w,h):
-    """eco side, 5.5 x 1.4375 in: title left, colour beside it, 30x top right, logo bottom right"""
-    c.setStrokeColor(BLUE);c.setLineWidth(1.2);c.line(0.3*I,0.1*I,w-0.3*I,0.1*I)
-    b=title(0.3*I,h-0.18*I,12,24)
-    colour(0.3*I+c.stringWidth(KIND,"Helvetica-Bold",24)+0.35*I,0.3*I,10)
-    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",24);c.drawRightString(w-0.3*I,b,"30x")
-    c.setFont("Helvetica",8);c.setFillColor(BLUE);c.drawRightString(w-0.3*I,b-0.17*I,"PIECES")
-    logo(w-0.3*I,0.3*I,12,"r")
-
 def front(w,h):
     title(0.18*I,h-0.15*I,10,20)
     colour(0.18*I,0.18*I,8)
@@ -148,7 +139,7 @@ def seal(w,h):
 
 # top label
 piece(0,0,6.5,5.5,0,0,back_main)
-piece(7.0625,0,1.4375,5.5,0,1,eco_side)          # eco side: right of the cut along the seal's left edge, which runs the full sheet
+piece(6.5,0,2,5.5,0,1,side)                      # eco side, full label height
 # bottom label: the back strip first, so it sits right under the back main across the label join
 piece(0,0,6.5,1.375,5.5,0,back_strip)            # 0.75 in back-plate extension + 0.625 in band
 piece(0,1.375,7.0625,2.0625,5.5,0,side)          # top
