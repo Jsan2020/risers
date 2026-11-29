@@ -18,11 +18,11 @@ OUT=os.path.join(HERE,"output","bluebytes-bedrock-v1-stickers.pdf")
 c=canvas.Canvas(OUT,pagesize=letter);c.setTitle("BlueBytes Bedrock V1 box stickers")
 
 def logo(cx,cy,size,align="c",c1=None,c2=None):
-    """BlueBytes: "Blue" in blue, "Bytes" in navy (c1/c2 override, e.g. on a navy background). align c / l / r at cx"""
+    """BlueBytes: "Blue" in navy, "Bytes" in blue (c1/c2 override, e.g. on a navy background). align c / l / r at cx"""
     c.setFont("Helvetica-Bold",size)
     w1=c.stringWidth("Blue","Helvetica-Bold",size);w2=c.stringWidth("Bytes","Helvetica-Bold",size)
     x={"c":cx-(w1+w2)/2,"l":cx,"r":cx-w1-w2}[align]
-    c.setFillColor(c1 or BLUE);c.drawString(x,cy,"Blue");c.setFillColor(c2 or NAVY);c.drawString(x+w1,cy,"Bytes")
+    c.setFillColor(c1 or NAVY);c.drawString(x,cy,"Blue");c.setFillColor(c2 or BLUE);c.drawString(x+w1,cy,"Bytes")
     return w1+w2
 
 # what's in the box comes first on every sticker; the company name always sits small at the bottom right of the content
@@ -102,7 +102,7 @@ def colour_inset(bx,by,bw,bh):
 
 def back_main(w,h):
     m=0.35*I;base=0.3*I                                   # side margin, bottom text baseline
-    bw,bh,gap=(w-2*m-2*0.12*I)/3,1.3*I,0.12*I;by=0.55*I  # three insets across the full width
+    bw,bh,gap=(w-2*m-2*0.12*I)/3,1.22*I,0.12*I;by=0.66*I  # three insets across the full width, clear of the bottom line
     # single riser: drawn first (the title goes over its empty top-left corner), bottom just above the insets
     im,a=img("bedrock_riser_bw.png");rw=5.4*I;rh=rw*a
     c.drawImage(im,(w-rw)/2,by+bh+0.08*I,rw,rh,mask="auto")
