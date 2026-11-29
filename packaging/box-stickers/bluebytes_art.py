@@ -69,15 +69,15 @@ def piece(x,y,w,h,ty,rot,draw):
 def side(w,h):
     c.setStrokeColor(BLUE);c.setLineWidth(1.2);c.line(0.35*I,0.1*I,w-0.35*I,0.1*I)   # thin rule instead of a filled bar (less ink)
     b=title(0.35*I,h-0.3*I,14,26)
-    colour(0.35*I,b-0.42*I,10)
     c.setFillColor(NAVY);c.setFont("Helvetica-Bold",26);c.drawRightString(w-0.35*I,h-0.75*I,"30x")
     c.setFont("Helvetica",8);c.setFillColor(BLUE);c.drawRightString(w-0.35*I,h-0.95*I,"PIECES")
+    colour(0.35*I,0.3*I,10)                       # colour bottom left, company bottom right, same baseline
     logo(w-0.35*I,0.3*I,12,"r")
 
 def front(w,h):
     title(0.15*I,h-0.12*I,8,15)
-    colour(0.15*I,0.2*I,7)
-    logo(w-0.12*I,0.1*I,7,"r")
+    colour(0.15*I,0.16*I,7)
+    logo(w-0.12*I,0.16*I,7,"r")
 
 def img(name):
     """cleaned image and its aspect (h / w), read from the file so re-renders with a new size still fit"""
@@ -98,8 +98,9 @@ def back_main(w,h):
     bw,bh,gap=1.85*I,1.3*I,0.12*I;by=0.62*I;bx2=w-0.35*I-bw;bx1=bx2-gap-bw
     inset(bx1,by,bw,bh,"bedrock_stack_30_bw.png","Packed stack of 30")
     inset(bx2,by,bw,bh,"bedrock_linked_3_bw.png","Links together")
-    colour(0.4*I,0.66*I,9,"30 pieces")
-    c.drawString(0.4*I,0.34*I,"Fits a standard Zion case")
+    c.setFillColor(BLUE);c.setFont("Helvetica",9)
+    c.drawString(0.4*I,0.82*I,"30 pieces");c.drawString(0.4*I,0.64*I,"Fits a standard Zion case")
+    colour(0.4*I,0.3*I,9)
     logo(w-0.35*I,0.3*I,14,"r")
 
 def back_strip(w,h):
