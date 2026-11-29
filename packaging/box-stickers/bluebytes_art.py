@@ -31,7 +31,7 @@ COLOR_NAME="Arctic White";COLOR_FILL=HexColor("#FFFFFF")
 
 def colour(x,y,size,extra=""):
     """filament-box style colour: a swatch circle (black outline, filled with the colour), then the name; y = text baseline"""
-    r=size*0.42;cy=y+size*0.35
+    r=size*0.62;cy=y+size*0.36
     c.setStrokeColor(HexColor("#000000"));c.setLineWidth(0.8);c.setFillColor(COLOR_FILL);c.circle(x+r,cy,r,fill=1,stroke=1)
     c.setFillColor(BLUE);c.setFont("Helvetica",size);c.drawString(x+2*r+size*0.4,y,COLOR_NAME+extra)
 def title(x,top,s1,s2):
@@ -65,7 +65,7 @@ def piece(x,y,w,h,ty,rot,draw):
     c.restoreState()
 
 def side(w,h):
-    c.setFillColor(NAVY);c.rect(0,0,w,0.12*I,fill=1,stroke=0)
+    c.setStrokeColor(BLUE);c.setLineWidth(1.2);c.line(0.35*I,0.1*I,w-0.35*I,0.1*I)   # thin rule instead of a filled bar (less ink)
     b=title(0.35*I,h-0.3*I,14,26)
     colour(0.35*I,b-0.3*I,10)
     c.setFillColor(NAVY);c.setFont("Helvetica-Bold",26);c.drawRightString(w-0.35*I,h-0.75*I,"30x")
@@ -100,10 +100,11 @@ def back_main(w,h):
     logo(w-0.35*I,0.3*I,14,"r")
 
 def back_strip(w,h):
-    c.setFillColor(NAVY);c.rect(0,0,w,h,fill=1,stroke=0)
-    c.setFillColor(HexColor("#FFFFFF"));c.setFont("Helvetica-Bold",11)
+    m=0.06*I                                     # blue outline instead of a filled strip (less ink)
+    c.setStrokeColor(BLUE);c.setLineWidth(1.5);c.roundRect(m,m,w-2*m,h-2*m,5,fill=0,stroke=1)
+    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",11)
     c.drawCentredString(w/2,h/2-4,"Fits a standard Zion case")
-    logo(w-0.3*I,h/2-3.5,10,"r",HexColor("#7FB2F0"),HexColor("#FFFFFF"))   # light on the navy strip
+    logo(w-0.3*I,h/2-3.5,10,"r")
 
 # top label
 piece(0,0,6.5,5.5,0,0,back_main)
