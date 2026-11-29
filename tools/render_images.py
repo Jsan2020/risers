@@ -9,6 +9,7 @@ IMAGES = [  # output, scene, camera (gimbal rx,ry,rz), extra -D defines
     ("images/bedrock_riser_bw.png",      "images/src/riser_in_use.scad", "62,0,-28", []),
     ("images/bedrock_riser_dims_bw.png", "images/src/riser_in_use.scad", "62,0,-28", ["dims=true"]),
     ("images/bedrock_stack_30_bw.png",   "images/src/stack_packed.scad", "55,0,240", ["n=30"]),
+    ("images/bedrock_linked_3_bw.png",   "images/src/linked.scad",       "72,0,-55", ["n=3"]),
 ]
 
 def to_bw(src, dst, margin=120):

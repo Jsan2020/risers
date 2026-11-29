@@ -1,12 +1,11 @@
-// One riser as it sits in use: front (the face printed against the bed) up, free edge on the table toward the viewer,
-// lip edge on the table at the back. dims = true adds dimension lines (width, footprint depth, height).
+// One riser as it sits in use on its own (see pose.scad): front (the face printed against the bed) up, free edge on the
+// table toward the viewer, standing on its two tab tips at the back. dims = true adds dimension lines.
+include <pose.scad>
 dims = false;
-stl  = "../../bedrock-v1/bedrock_v1_flat_riser.stl";
-tilt = atan(20.24 / 66.4);                 // lip height over plate depth: free edge and lip edge both on the table (~17 deg)
-W = 175; YF = -64.47; YB = 6.52; ZT = -21.79; ZTOP = 0;   // footprint and table level in this pose (measured from the STL)
+W = 175; YF = -0.68; YB = 70.34; ZT = 0; ZTOP = 22.46;   // footprint and height in this pose (measured from the STL)
 off = 14; gap = 3; ts = 6.5; lw = 0.45;
 
-rotate([tilt, 0, 0]) rotate([180, 0, 0]) color([0.88, 0.88, 0.88]) import(stl);
+riser_at(pose_on_table());
 
 module seg(a, b) hull() { translate(a) sphere(lw, $fn = 10); translate(b) sphere(lw, $fn = 10); }
 module arrow(tip, dir) hull() { translate(tip) sphere(0.15, $fn = 8); translate(tip - 5 * dir) sphere(1.5, $fn = 12); }
