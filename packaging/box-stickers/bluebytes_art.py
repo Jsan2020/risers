@@ -21,7 +21,7 @@ def logo(cx,cy,size,align="c"):
     c.setFont("Helvetica-Bold",size)
     w1=c.stringWidth("Blue","Helvetica-Bold",size);w2=c.stringWidth("Bytes","Helvetica-Bold",size)
     x=cx-(w1+w2)/2 if align=="c" else cx
-    c.setFillColor(NAVY);c.drawString(x,cy,"Blue");c.setFillColor(BLUE);c.drawString(x+w1,cy,"Bytes")
+    c.setFillColor(BLUE);c.drawString(x,cy,"Blue");c.setFillColor(NAVY);c.drawString(x+w1,cy,"Bytes")
     return w1+w2
 
 def poly(pts,fill):
@@ -59,19 +59,29 @@ def side(w,h):
 def front(w,h):
     logo(w/2,h/2-5,15)
 
+def img(name):
+    """cleaned image and its aspect (h / w), read from the file so re-renders with a new size still fit"""
+    im=clean(name);iw,ih=im.getSize();return im,ih/iw
+
+def inset(bx,by,bw,bh,name,caption):
+    c.setStrokeColor(MID);c.setLineWidth(0.6);c.setFillColor(HexColor("#FFFFFF"));c.roundRect(bx,by,bw,bh,6,fill=1,stroke=1)   # white, so the images' own white background blends in
+    im,a=img(name);pad=0.12*I;cap=0.3*I
+    iw=bw-2*pad;ih=iw*a
+    if ih>bh-cap-pad:ih=bh-cap-pad;iw=ih/a
+    c.drawImage(im,bx+(bw-iw)/2,by+cap+(bh-cap-pad-ih)/2,iw,ih,mask="auto")
+    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",9);c.drawCentredString(bx+bw/2,by+0.11*I,caption)
+
 def back_main(w,h):
-    logo(0.4*I,h-0.7*I,22,"l")
-    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",13);c.drawRightString(w-0.4*I,h-0.68*I,"Bedrock V1")
-    rw=5.9*I;rh=rw*1536/3096
-    c.drawImage(clean("bedrock_riser_bw.png"),(w-rw)/2,h-0.95*I-rh,rw,rh,mask="auto")
-    bw,bh=2.3*I,1.5*I;bx,by=w-bw-0.35*I,0.35*I
-    c.setStrokeColor(MID);c.setLineWidth(0.6);c.setFillColor(HexColor("#F6F9FD"));c.roundRect(bx,by,bw,bh,6,fill=1,stroke=1)
-    iw=1.6*I;ih=iw*1890/2907
-    c.drawImage(clean("bedrock_stack_30_bw.png"),bx+(bw-iw)/2,by+0.3*I,iw,ih,mask="auto")
-    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",10);c.drawCentredString(bx+bw/2,by+0.1*I,"Packed stack of 30")
-    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",14);c.drawString(0.4*I,1.05*I,"Card riser")
-    c.setFillColor(BLUE);c.setFont("Helvetica",10);c.drawString(0.4*I,0.8*I,"Arctic White  \u00b7  30 pieces")
-    c.drawString(0.4*I,0.58*I,"Fits a standard Zion case")
+    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",30);c.drawString(0.4*I,h-0.78*I,"Card Risers")
+    logo(w-0.4*I-c.stringWidth("BlueBytes","Helvetica-Bold",16),h-0.6*I,16,"l")
+    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",10);c.drawRightString(w-0.4*I,h-0.82*I,"Bedrock V1")
+    im,a=img("bedrock_riser_bw.png");rw=5.7*I;rh=rw*a
+    c.drawImage(im,(w-rw)/2,h-1.0*I-rh,rw,rh,mask="auto")
+    bw,bh,gap=1.85*I,1.4*I,0.12*I;by=0.3*I;bx2=w-0.35*I-bw;bx1=bx2-gap-bw
+    inset(bx1,by,bw,bh,"bedrock_stack_30_bw.png","Packed stack of 30")
+    inset(bx2,by,bw,bh,"bedrock_linked_3_bw.png","Links together")
+    c.setFillColor(BLUE);c.setFont("Helvetica",9);c.drawString(0.4*I,0.58*I,"Arctic White  \u00b7  30 pieces")
+    c.drawString(0.4*I,0.38*I,"Fits a standard Zion case")
 
 def back_strip(w,h):
     c.setFillColor(NAVY);c.rect(0,0,w,h,fill=1,stroke=0)
