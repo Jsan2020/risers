@@ -4,8 +4,8 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.units import inch as I
 LA=[("BACK (main)",0,0,6.5,5.5,0),("ECO SIDE",6.5,0,2,5.0625,1)]
 LB=[("BACK (strip)",0,0,6.5,0.875,0),("TOP",0,0.875,7.0625,2.3125,0),
-    ("QR SIDE",0,3.1875,7.0625,2.3125,0),("FRONT",7.0625,2.75,1.0625,2.0625,1),
-    ("SEAL",7.0625,0,1.4375,2.75,1)]   # strip first: right under BACK (main)
+    ("QR SIDE",0,3.1875,7.0625,2.3125,0),("FRONT",7.0625,3.1875,1.0625,2.0625,1),
+    ("SEAL",7.0625,0.4375,1.4375,2.75,1)]   # strip first: right under BACK (main)
 c=canvas.Canvas(os.path.join(os.path.dirname(os.path.abspath(__file__)),"output","filament-box-1-sheet-per-box-avery18126.pdf"),pagesize=letter)
 c.setTitle("Filament box stickers - 1 sheet per box (Avery 18126)")
 for lab,ty in ((LA,0),(LB,5.5)):

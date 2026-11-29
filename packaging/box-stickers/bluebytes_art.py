@@ -144,6 +144,6 @@ piece(6.5,0,2,5.0625,0,1,side)
 piece(0,0,6.5,0.875,5.5,0,back_strip)            # 0.25 in back-plate extension + 0.625 in band
 piece(0,0.875,7.0625,2.3125,5.5,0,side)          # top
 piece(0,3.1875,7.0625,2.3125,5.5,0,side)         # QR side, same size as the top: the three fill the bottom label exactly
-piece(7.0625,2.75,1.0625,2.0625,5.5,1,front)       # right under the seal: they share one cut
-piece(7.0625,0,1.4375,2.75,5.5,1,seal)           # lid seal, standing in the free column right of the strip and the top
+piece(7.0625,3.1875,1.0625,2.0625,5.5,1,front)
+piece(7.0625,0.4375,1.4375,2.75,5.5,1,seal)      # lid seal, sitting right on the front tab: they share one cut
 c.save()
