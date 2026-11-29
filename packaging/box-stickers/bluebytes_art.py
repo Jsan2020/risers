@@ -122,19 +122,21 @@ def back_main(w,h):
     colour_inset(m+2*(bw+gap),by,bw,bh)
     c.setFillColor(BLUE);c.setFont("Helvetica",8)
 
+STRIP_H=0.625                                    # the "Fits a standard Zion case" band at the bottom of the strip piece
 def back_strip(w,h):
-    m=0.06*I                                     # blue outline instead of a filled strip (less ink)
-    c.setStrokeColor(BLUE);c.setLineWidth(1.5);c.roundRect(m,m,w-2*m,h-2*m,5,fill=0,stroke=1)
+    """the piece under the back main: plain back-plate extension on top (uses the spare sheet space, covers more of the box), band at the bottom"""
+    m=0.06*I;sh=STRIP_H*I                        # blue outline instead of a filled band (less ink)
+    c.setStrokeColor(BLUE);c.setLineWidth(1.5);c.roundRect(m,m,w-2*m,sh-2*m,5,fill=0,stroke=1)
     c.setFillColor(NAVY);c.setFont("Helvetica-Bold",11)
-    c.drawCentredString(w/2,h/2-4,"Fits a standard Zion case")
-    logo(w-0.3*I,h/2-3.5,10,"r")
+    c.drawCentredString(w/2,sh/2-4,"Fits a standard Zion case")
+    logo(w-0.3*I,sh/2-3.5,10,"r")
 
 # top label
 piece(0,0,6.5,5.5,0,0,back_main)
 piece(6.5,0,2,5.0625,0,1,side)
 # bottom label: the back strip first, so it sits right under the back main across the label join
-piece(0,0,6.5,0.625,5.5,0,back_strip)
-piece(0,0.625,7.0625,2.3125,5.5,0,side)
-piece(0,2.9375,6.5625,2.0625,5.5,0,side)
-piece(6.5625,2.9375,1.0625,2.0625,5.5,1,front)
+piece(0,0,6.5,1.125,5.5,0,back_strip)            # 0.5 in back-plate extension + 0.625 in band: fills the bottom label exactly
+piece(0,1.125,7.0625,2.3125,5.5,0,side)
+piece(0,3.4375,6.5625,2.0625,5.5,0,side)
+piece(6.5625,3.4375,1.0625,2.0625,5.5,1,front)
 c.save()
