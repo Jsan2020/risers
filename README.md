@@ -43,3 +43,6 @@ Use the stock Bambu presets, unmodified. No custom filament profile.
 - For the A1, open the plate from `projects/a1/` (no need to switch printers in Bambu Studio).
 - 4 full risers (plate A), Matte: about 7.0 h on the X1C, 7.3 h on the A1, about 89 g.
 - Matte is denser (1.37 vs 1.25 g/cm3): same parts, about 10% more filament by weight.
+
+## Packaging
+- `packaging/box-stickers/`: Avery 18126 box sticker artwork and cut layout (one sheet per box).

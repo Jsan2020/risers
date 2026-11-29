@@ -1,0 +1,24 @@
+import os
+from reportlab.lib.pagesizes import letter
+from reportlab.pdfgen import canvas
+from reportlab.lib.units import inch as I
+LA=[("BACK (main)",0,0,6.5,5.5,0),("ECO SIDE",6.5,0,2,5.0625,1)]
+LB=[("TOP",0,0,7.0625,2.3125,0),("QR SIDE",0,2.3125,6.5625,2.0625,0),
+    ("FRONT",6.5625,2.3125,1.0625,2.0625,1),("BACK (strip)",0,4.375,6.5625,0.625,0)]
+c=canvas.Canvas(os.path.join(os.path.dirname(os.path.abspath(__file__)),"output","filament-box-1-sheet-per-box-avery18126.pdf"),pagesize=letter)
+c.setTitle("Filament box stickers - 1 sheet per box (Avery 18126)")
+for lab,ty in ((LA,0),(LB,5.5)):
+    for n,x,y,w,h,rot in lab:
+        X=x*I;Y=(11-ty-y-h)*I
+        c.setStrokeGray(0);c.setLineWidth(0.5);c.rect(X,Y,w*I,h*I)
+        c.saveState();c.translate(X+w*I/2,Y+h*I/2)
+        if rot:c.rotate(90)
+        c.setFillGray(0.55);c.setFont("Helvetica-Bold",9 if min(w,h)>0.8 else 7)
+        dims=f'{w:.4g}" x {h:.4g}"' if not rot else f'{h:.4g}" x {w:.4g}"'
+        if min(w,h)>0.8:
+            c.drawCentredString(0,2,n);c.setFont("Helvetica",7);c.drawCentredString(0,-8,dims)
+        else:
+            c.drawCentredString(0,-3,n+"  "+dims)
+        c.restoreState()
+c.setDash(2,3);c.setStrokeGray(0.7);c.setLineWidth(0.3);c.line(0,5.5*I,8.5*I,5.5*I)
+c.save()
