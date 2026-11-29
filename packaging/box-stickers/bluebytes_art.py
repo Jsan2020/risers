@@ -29,13 +29,14 @@ def logo(cx,cy,size,align="c",c1=None,c2=None):
 PRODUCT="Bedrock v1.0";KIND="Card Risers"
 COLOR_NAME="Arctic White";COLOR_FILL=HexColor("#FFFFFF")
 
-def colour(x,y,size,extra=""):
-    """filament-box style colour: the name, then a swatch circle (black outline, filled with the colour), then extra; y = text baseline"""
-    r=size*1.24;cy=y+size*0.36;g=size*0.4
+def colour(x,y,size):
+    """filament-box style colour: a swatch circle (black outline, filled with the colour) centred over the name;
+    x = left edge, y = the name's baseline. Returns the top of the circle."""
+    r=size*1.24;tw=c.stringWidth(COLOR_NAME,"Helvetica",size)
     c.setFillColor(BLUE);c.setFont("Helvetica",size);c.drawString(x,y,COLOR_NAME)
-    cx=x+c.stringWidth(COLOR_NAME,"Helvetica",size)+g+r
-    c.setStrokeColor(HexColor("#000000"));c.setLineWidth(1.0);c.setFillColor(COLOR_FILL);c.circle(cx,cy,r,fill=1,stroke=1)
-    if extra:c.setFillColor(BLUE);c.drawString(cx+r+g,y,extra.lstrip())
+    cy=y+size*0.75+size*0.35+r
+    c.setStrokeColor(HexColor("#000000"));c.setLineWidth(1.0);c.setFillColor(COLOR_FILL);c.circle(x+tw/2,cy,r,fill=1,stroke=1)
+    return cy+r
 def title(x,top,s1,s2):
     """product line ("Bedrock v1.0", blue) over the kind ("Card Risers", navy, big); top = top of the block"""
     c.setFillColor(BLUE);c.setFont("Helvetica-Bold",s1);c.drawString(x,top-s1,PRODUCT)
@@ -91,17 +92,29 @@ def inset(bx,by,bw,bh,name,caption):
     c.drawImage(im,bx+(bw-iw)/2,by+cap+(bh-cap-pad-ih)/2,iw,ih,mask="auto")
     c.setFillColor(NAVY);c.setFont("Helvetica-Bold",9);c.drawCentredString(bx+bw/2,by+0.11*I,caption)
 
+def colour_inset(bx,by,bw,bh):
+    """inset with a big swatch circle (black outline, filled with the colour) and the colour name as its caption"""
+    c.setStrokeColor(MID);c.setLineWidth(0.6);c.setFillColor(HexColor("#FFFFFF"));c.roundRect(bx,by,bw,bh,6,fill=1,stroke=1)
+    cap=0.3*I;r=0.34*I
+    c.setStrokeColor(HexColor("#000000"));c.setLineWidth(1.2);c.setFillColor(COLOR_FILL)
+    c.circle(bx+bw/2,by+cap+(bh-cap)/2,r,fill=1,stroke=1)
+    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",9);c.drawCentredString(bx+bw/2,by+0.11*I,COLOR_NAME)
+
 def back_main(w,h):
-    b=title(0.4*I,h-0.35*I,18,32)
+    m=0.35*I;base=0.3*I                                   # side margin, bottom text baseline
+    bw,bh,gap=(w-2*m-2*0.12*I)/3,1.3*I,0.12*I;by=0.55*I  # three insets across the full width
+    # single riser: drawn first (the title goes over its empty top-left corner), bottom just above the insets
     im,a=img("bedrock_riser_bw.png");rw=5.4*I;rh=rw*a
-    c.drawImage(im,(w-rw)/2,b-0.15*I-rh,rw,rh,mask="auto")
-    bw,bh,gap=1.85*I,1.3*I,0.12*I;by=0.62*I;bx2=w-0.35*I-bw;bx1=bx2-gap-bw
-    inset(bx1,by,bw,bh,"bedrock_stack_30_bw.png","Packed stack of 30")
-    inset(bx2,by,bw,bh,"bedrock_linked_3_bw.png","Links together")
-    c.setFillColor(BLUE);c.setFont("Helvetica",9)
-    c.drawString(0.4*I,0.82*I,"30 pieces");c.drawString(0.4*I,0.64*I,"Fits a standard Zion case")
-    colour(0.4*I,0.3*I,9)
-    logo(w-0.35*I,0.3*I,14,"r")
+    c.drawImage(im,(w-rw)/2,by+bh+0.08*I,rw,rh,mask="auto")
+    b=title(0.4*I,h-0.35*I,18,32)
+    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",32);c.drawRightString(w-m,b,"30x")     # count, top right, on the title's baseline
+    c.setFont("Helvetica",8);c.setFillColor(BLUE);c.drawRightString(w-m,b-0.2*I,"PIECES")
+    inset(m,by,bw,bh,"bedrock_stack_30_bw.png","Packed stack of 30")
+    inset(m+bw+gap,by,bw,bh,"bedrock_linked_3_bw.png","Links together")
+    colour_inset(m+2*(bw+gap),by,bw,bh)
+    c.setFillColor(BLUE);c.setFont("Helvetica",8)
+    c.drawCentredString(w/2,base,"Fits a standard Zion case")
+    logo(w-m,base,14,"r")
 
 def back_strip(w,h):
     m=0.06*I                                     # blue outline instead of a filled strip (less ink)
