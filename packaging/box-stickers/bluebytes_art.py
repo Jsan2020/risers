@@ -139,11 +139,11 @@ def seal(w,h):
 
 # top label
 piece(0,0,6.5,5.5,0,0,back_main)
-piece(6.5,0,2,5.0625,0,1,side)
+piece(6.5,0,2,5.5,0,1,side)                      # eco side, full label height
 # bottom label: the back strip first, so it sits right under the back main across the label join
-piece(0,0,6.5,0.875,5.5,0,back_strip)            # 0.25 in back-plate extension + 0.625 in band
-piece(0,0.875,7.0625,2.3125,5.5,0,side)          # top
-piece(0,3.1875,7.0625,2.3125,5.5,0,side)         # QR side, same size as the top: the three fill the bottom label exactly
-piece(7.0625,3.1875,1.4375,2.3125,5.5,1,front)  # fills the corner: right and bottom are the sheet edge, no extra cuts
-piece(7.0625,0.4375,1.4375,2.75,5.5,1,seal)      # lid seal, sitting right on the front tab: they share one cut
+piece(0,0,6.5,1.375,5.5,0,back_strip)            # 0.75 in back-plate extension + 0.625 in band
+piece(0,1.375,7.0625,2.0625,5.5,0,side)          # top
+piece(0,3.4375,7.0625,2.0625,5.5,0,side)         # QR side, same size as the top: the three fill the bottom label exactly
+piece(7.0625,3.4375,1.4375,2.0625,5.5,1,front)  # fills the corner: right and bottom are the sheet edge, no extra cuts
+piece(7.0625,0.6875,1.4375,2.75,5.5,1,seal)      # lid seal, sitting right on the front tab: they share one cut
 c.save()
