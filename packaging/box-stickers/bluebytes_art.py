@@ -59,7 +59,7 @@ def iso_block(ox,oy,s,L,W,H,top=ICE,left=MID,right=HexColor("#6F93C2")):
 def piece(x,y,w,h,ty,rot,draw):
     X=x*I;Y=(11-ty-y-h)*I
     c.saveState()
-    c.setStrokeColor(GREY);c.setLineWidth(0.4);c.setDash(1,2);c.rect(X,Y,w*I,h*I);c.setDash()
+    c.setStrokeColor(HexColor("#333333"));c.setLineWidth(0.6);c.setDash(2,2);c.rect(X,Y,w*I,h*I);c.setDash()   # cut line
     p=c.beginPath();p.rect(X,Y,w*I,h*I);c.clipPath(p,stroke=0,fill=0)
     if rot:
         c.translate(X+w*I,Y);c.rotate(90);draw(h*I,w*I)
