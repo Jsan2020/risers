@@ -135,8 +135,8 @@ def back_strip(w,h):
 piece(0,0,6.5,5.5,0,0,back_main)
 piece(6.5,0,2,5.0625,0,1,side)
 # bottom label: the back strip first, so it sits right under the back main across the label join
-piece(0,0,6.5,1.125,5.5,0,back_strip)            # 0.5 in back-plate extension + 0.625 in band: fills the bottom label exactly
-piece(0,1.125,7.0625,2.3125,5.5,0,side)
-piece(0,3.4375,6.5625,2.0625,5.5,0,side)
-piece(6.5625,3.4375,1.0625,2.0625,5.5,1,front)
+piece(0,0,6.5,0.875,5.5,0,back_strip)            # 0.25 in back-plate extension + 0.625 in band
+piece(0,0.875,7.0625,2.3125,5.5,0,side)          # top
+piece(0,3.1875,7.0625,2.3125,5.5,0,side)         # QR side, same size as the top: the three fill the bottom label exactly
+piece(7.0625,3.1875,1.0625,2.0625,5.5,1,front)
 c.save()
