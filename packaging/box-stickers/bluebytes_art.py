@@ -101,10 +101,10 @@ def colour_inset(bx,by,bw,bh):
     c.setFillColor(NAVY);c.setFont("Helvetica-Bold",9);c.drawCentredString(bx+bw/2,by+0.11*I,COLOR_NAME)
 
 def back_main(w,h):
-    m=0.35*I;base=0.3*I                                   # side margin, bottom text baseline
-    bw,bh,gap=(w-2*m-2*0.12*I)/3,1.22*I,0.12*I;by=0.66*I  # three insets across the full width, clear of the bottom line
+    m=0.35*I                                              # side margin (the Zion strip with the logo goes right under this sticker)
+    bw,bh,gap=(w-2*m-2*0.12*I)/3,1.4*I,0.12*I;by=0.35*I   # three insets across the full width
     # single riser: drawn first (the title goes over its empty top-left corner), bottom just above the insets
-    im,a=img("bedrock_riser_bw.png");rw=5.4*I;rh=rw*a
+    im,a=img("bedrock_riser_bw.png");rw=5.6*I;rh=rw*a
     c.drawImage(im,(w-rw)/2,by+bh+0.08*I,rw,rh,mask="auto")
     b=title(0.4*I,h-0.35*I,18,32)
     c.setFillColor(NAVY);c.setFont("Helvetica-Bold",32);c.drawRightString(w-m,b,"30x")     # count, top right, on the title's baseline
@@ -113,8 +113,6 @@ def back_main(w,h):
     inset(m+bw+gap,by,bw,bh,"bedrock_linked_3_bw.png","Links together")
     colour_inset(m+2*(bw+gap),by,bw,bh)
     c.setFillColor(BLUE);c.setFont("Helvetica",8)
-    c.drawString(m,base,"Fits a standard Zion case")
-    logo(w-m,base,14,"r")
 
 def back_strip(w,h):
     m=0.06*I                                     # blue outline instead of a filled strip (less ink)
@@ -126,9 +124,9 @@ def back_strip(w,h):
 # top label
 piece(0,0,6.5,5.5,0,0,back_main)
 piece(6.5,0,2,5.0625,0,1,side)
-# bottom label
-piece(0,0,7.0625,2.3125,5.5,0,side)
-piece(0,2.3125,6.5625,2.0625,5.5,0,side)
-piece(6.5625,2.3125,1.0625,2.0625,5.5,1,front)
-piece(0,4.375,6.5625,0.625,5.5,0,back_strip)
+# bottom label: the back strip first, so it sits right under the back main across the label join
+piece(0,0,6.5625,0.625,5.5,0,back_strip)
+piece(0,0.625,7.0625,2.3125,5.5,0,side)
+piece(0,2.9375,6.5625,2.0625,5.5,0,side)
+piece(6.5625,2.9375,1.0625,2.0625,5.5,1,front)
 c.save()

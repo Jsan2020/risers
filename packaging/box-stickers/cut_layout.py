@@ -3,8 +3,8 @@ from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import inch as I
 LA=[("BACK (main)",0,0,6.5,5.5,0),("ECO SIDE",6.5,0,2,5.0625,1)]
-LB=[("TOP",0,0,7.0625,2.3125,0),("QR SIDE",0,2.3125,6.5625,2.0625,0),
-    ("FRONT",6.5625,2.3125,1.0625,2.0625,1),("BACK (strip)",0,4.375,6.5625,0.625,0)]
+LB=[("BACK (strip)",0,0,6.5625,0.625,0),("TOP",0,0.625,7.0625,2.3125,0),
+    ("QR SIDE",0,2.9375,6.5625,2.0625,0),("FRONT",6.5625,2.9375,1.0625,2.0625,1)]   # strip first: right under BACK (main)
 c=canvas.Canvas(os.path.join(os.path.dirname(os.path.abspath(__file__)),"output","filament-box-1-sheet-per-box-avery18126.pdf"),pagesize=letter)
 c.setTitle("Filament box stickers - 1 sheet per box (Avery 18126)")
 for lab,ty in ((LA,0),(LB,5.5)):
