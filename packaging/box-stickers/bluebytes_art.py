@@ -83,6 +83,25 @@ def side(w,h):
     colour(0.35*I,0.3*I,10)                       # colour bottom left, company bottom right, same baseline
     logo(w-0.35*I,0.3*I,12,"r")
 
+ORDER_URL="https://docs.google.com/forms/d/e/1FAIpQLSf-LdRSAhGQKbbWcrMXH6cxN97_X4RDz4HOTWUC1h8BUIBxMw/viewform"
+
+def qr_code(x,y,size,url):
+    """vector QR code, size x size points, lower left at x, y (includes the quiet zone)"""
+    from reportlab.graphics.barcode import qr
+    from reportlab.graphics.shapes import Drawing
+    from reportlab.graphics import renderPDF
+    wdg=qr.QrCodeWidget(url,barLevel="M");x0,y0,x1,y1=wdg.getBounds()
+    d=Drawing(size,size,transform=[size/(x1-x0),0,0,size/(y1-y0),0,0]);d.add(wdg)
+    renderPDF.draw(d,c,x,y)
+
+def qr_side(w,h):
+    """side sticker plus the order-more QR code between the title and the count"""
+    side(w,h)
+    q=h-0.5*I;qx=w-0.35*I-0.9*I-0.25*I-q;qy=(h-q)/2+0.03*I
+    qr_code(qx,qy,q,ORDER_URL)
+    c.setFillColor(NAVY);c.setFont("Helvetica-Bold",13);c.drawRightString(qx-0.08*I,qy+q/2+2,"Order more")
+    c.setFillColor(BLUE);c.setFont("Helvetica",9);c.drawRightString(qx-0.08*I,qy+q/2-11,"Scan the code")
+
 def front(w,h):
     title(0.18*I,h-0.15*I,10,20)
     colour(0.18*I,0.18*I,8)
@@ -143,7 +162,7 @@ piece(6.5,0,2,6.1875,0,1,side)                   # eco side: from the top of the
 # bottom label: the back strip first, so it sits right under the back main across the label join
 piece(0,0,6.5,1.375,5.5,0,back_strip)            # 0.75 in back-plate extension + 0.625 in band
 piece(0,1.375,7.0625,2.0625,5.5,0,side)          # top
-piece(0,3.4375,7.0625,2.0625,5.5,0,side)         # QR side, same size as the top: the three fill the bottom label exactly
+piece(0,3.4375,7.0625,2.0625,5.5,0,qr_side)      # QR side, same size as the top: the three fill the bottom label exactly
 piece(7.0625,3.4375,1.4375,2.0625,5.5,1,front)  # fills the corner: right and bottom are the sheet edge, no extra cuts
 piece(7.0625,0.6875,1.4375,2.75,5.5,1,seal)      # lid seal, sitting right on the front tab: they share one cut
 c.save()
