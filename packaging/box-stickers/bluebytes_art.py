@@ -113,7 +113,7 @@ def back_main(w,h):
     inset(m+bw+gap,by,bw,bh,"bedrock_linked_3_bw.png","Links together")
     colour_inset(m+2*(bw+gap),by,bw,bh)
     c.setFillColor(BLUE);c.setFont("Helvetica",8)
-    c.drawCentredString(w/2,base,"Fits a standard Zion case")
+    c.drawString(m,base,"Fits a standard Zion case")
     logo(w-m,base,14,"r")
 
 def back_strip(w,h):
