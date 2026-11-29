@@ -11,7 +11,7 @@ Avery 18126 (two 8.5" x 5.5" labels per Letter sheet). One sheet covers one box.
 | Top | 7.0625 x 2.3125 | bottom label |
 | QR side | 6.5625 x 2.0625 | bottom label |
 | Front | 2.0625 x 1.0625 (rotated) | bottom label |
-| Back strip | 6.5625 x 0.625 | bottom label |
+| Back strip | 6.5 x 0.625 | bottom label |
 
 ## Run
 ```

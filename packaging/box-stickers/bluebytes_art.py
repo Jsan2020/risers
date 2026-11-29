@@ -133,7 +133,7 @@ def back_strip(w,h):
 piece(0,0,6.5,5.5,0,0,back_main)
 piece(6.5,0,2,5.0625,0,1,side)
 # bottom label: the back strip first, so it sits right under the back main across the label join
-piece(0,0,6.5625,0.625,5.5,0,back_strip)
+piece(0,0,6.5,0.625,5.5,0,back_strip)
 piece(0,0.625,7.0625,2.3125,5.5,0,side)
 piece(0,2.9375,6.5625,2.0625,5.5,0,side)
 piece(6.5625,2.9375,1.0625,2.0625,5.5,1,front)
