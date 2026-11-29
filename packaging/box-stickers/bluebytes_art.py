@@ -56,10 +56,18 @@ def iso_block(ox,oy,s,L,W,H,top=ICE,left=MID,right=HexColor("#6F93C2")):
     poly([P(0,0,H),P(L,0,H),P(L,W,H),P(0,W,H)],top)
     return P
 
+def cut_edges(X,Y,W,H):
+    """cut line round a piece, leaving out edges on the sheet border or on the join between the two labels (already split)"""
+    on=lambda v,lines:any(abs(v-l*I)<0.01*I for l in lines)
+    for (x1,y1,x2,y2) in ((X,Y,X+W,Y),(X,Y+H,X+W,Y+H),(X,Y,X,Y+H),(X+W,Y,X+W,Y+H)):
+        if y1==y2 and on(y1,(0,5.5,11)):continue
+        if x1==x2 and on(x1,(0,8.5)):continue
+        c.line(x1,y1,x2,y2)
+
 def piece(x,y,w,h,ty,rot,draw):
     X=x*I;Y=(11-ty-y-h)*I
     c.saveState()
-    c.setStrokeColor(HexColor("#333333"));c.setLineWidth(0.6);c.setDash(2,2);c.rect(X,Y,w*I,h*I);c.setDash()   # cut line
+    c.setStrokeColor(HexColor("#333333"));c.setLineWidth(0.6);c.setDash(2,2);cut_edges(X,Y,w*I,h*I);c.setDash()   # cut line
     p=c.beginPath();p.rect(X,Y,w*I,h*I);c.clipPath(p,stroke=0,fill=0)
     if rot:
         c.translate(X+w*I,Y);c.rotate(90);draw(h*I,w*I)

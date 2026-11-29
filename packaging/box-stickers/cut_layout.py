@@ -10,7 +10,11 @@ c.setTitle("Filament box stickers - 1 sheet per box (Avery 18126)")
 for lab,ty in ((LA,0),(LB,5.5)):
     for n,x,y,w,h,rot in lab:
         X=x*I;Y=(11-ty-y-h)*I
-        c.setStrokeGray(0);c.setLineWidth(0.5);c.rect(X,Y,w*I,h*I)
+        c.setStrokeGray(0);c.setLineWidth(0.5)
+        for (x1,y1,x2,y2) in ((X,Y,X+w*I,Y),(X,Y+h*I,X+w*I,Y+h*I),(X,Y,X,Y+h*I),(X+w*I,Y,X+w*I,Y+h*I)):
+            if y1==y2 and any(abs(y1-l*I)<0.01*I for l in (0,5.5,11)):continue   # sheet border / label join: already split
+            if x1==x2 and any(abs(x1-l*I)<0.01*I for l in (0,8.5)):continue
+            c.line(x1,y1,x2,y2)
         c.saveState();c.translate(X+w*I/2,Y+h*I/2)
         if rot:c.rotate(90)
         c.setFillGray(0.55);c.setFont("Helvetica-Bold",9 if min(w,h)>0.8 else 7)
