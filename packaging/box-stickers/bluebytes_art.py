@@ -139,7 +139,7 @@ def seal(w,h):
 
 # top label
 piece(0,0,6.5,5.5,0,0,back_main)
-piece(6.5,0,2,5.5,0,1,side)                      # eco side, full label height
+piece(6.5,0,2,6.1875,0,1,side)                   # eco side: from the top of the sheet down to the top of the seal (crosses the label join)
 # bottom label: the back strip first, so it sits right under the back main across the label join
 piece(0,0,6.5,1.375,5.5,0,back_strip)            # 0.75 in back-plate extension + 0.625 in band
 piece(0,1.375,7.0625,2.0625,5.5,0,side)          # top
