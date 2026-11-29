@@ -84,9 +84,9 @@ def side(w,h):
     logo(w-0.35*I,0.3*I,12,"r")
 
 def front(w,h):
-    title(0.15*I,h-0.12*I,8,15)
-    colour(0.15*I,0.16*I,7)
-    logo(w-0.12*I,0.16*I,7,"r")
+    title(0.18*I,h-0.15*I,10,20)
+    colour(0.18*I,0.18*I,8)
+    logo(w-0.15*I,0.18*I,9,"r")
 
 def img(name):
     """cleaned image and its aspect (h / w), read from the file so re-renders with a new size still fit"""
@@ -144,6 +144,6 @@ piece(6.5,0,2,5.0625,0,1,side)
 piece(0,0,6.5,0.875,5.5,0,back_strip)            # 0.25 in back-plate extension + 0.625 in band
 piece(0,0.875,7.0625,2.3125,5.5,0,side)          # top
 piece(0,3.1875,7.0625,2.3125,5.5,0,side)         # QR side, same size as the top: the three fill the bottom label exactly
-piece(7.0625,3.1875,1.0625,2.0625,5.5,1,front)
+piece(7.0625,3.1875,1.4375,2.3125,5.5,1,front)  # fills the corner: right and bottom are the sheet edge, no extra cuts
 piece(7.0625,0.4375,1.4375,2.75,5.5,1,seal)      # lid seal, sitting right on the front tab: they share one cut
 c.save()
