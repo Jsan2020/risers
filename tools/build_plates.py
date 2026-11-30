@@ -1,7 +1,7 @@
 """Build Bambu Studio plate projects from STLs, reusing the process/printer profile in print-profiles/plate_settings_base.3mf
 and baking in the stock Bambu filament preset (read from the local Bambu Studio install).
 usage: python3 tools/build_plates.py [--printer x1c|a1] [--filament basic|matte]   (run from the repo root)
-  x1c basic (default) -> projects/      x1c matte -> projects/matte/
+  x1c basic (default) -> projects/      x1c matte -> projects/matte/   (matte files end in _matte)
   a1 basic -> projects/a1/              a1 matte  -> projects/a1/matte/
 For the A1 the machine preset, the A1 Wave Risers process (print-profiles/wave_risers_petg_a1.json) and the
 A1 filament preset are applied on top of the base project.
@@ -238,5 +238,6 @@ outdir = "/".join(["projects"] + (["a1"] if args.printer == "a1" else []) + (["m
 os.makedirs(outdir, exist_ok=True)
 print(f"filament: {FILAMENT} -> {outdir}/")
 for name, items in plates.items():
-    g = build(name, items, f"{outdir}/{name}.3mf")
+    fname = name + ("_matte" if args.filament == "matte" else "")   # shows in the printer's recent-files list
+    g = build(name, items, f"{outdir}/{fname}.3mf")
     print(f"{name}: {len(items)} parts, min gap between parts {g:.1f} mm")

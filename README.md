@@ -16,7 +16,7 @@ Same part as Wake v30, with no corner mark (the W hex is a plain open hex) and "
   - `bedrock_extension_bottom_piece.scad` / `.stl`: bottom piece, 1/4 in radius on the free-edge corner at max x, to clear the case's rounded inner corner. Print one per set.
 
 ## Plate projects (`projects/`)
-Bambu Studio projects for the X1C: Wave Risers PETG process profile plus the stock **Bambu PETG Basic** filament preset. `projects/matte/` holds the same plates with stock **Bambu PETG Matte**.
+Bambu Studio projects for the X1C: Wave Risers PETG process profile plus the stock **Bambu PETG Basic** filament preset. `projects/matte/` holds the same plates with stock **Bambu PETG Matte**; their filenames end in `_matte` so they stand out in the printer's recent files.
 `projects/a1/` and `projects/a1/matte/` are the same plates set up for the A1 (A1 machine preset, Wave Risers PETG @A1 process, A1 filament presets).
 Rebuild with `python3 tools/build_plates.py [--printer x1c|a1] [--filament basic|matte]`. The builder reads the presets from the local Bambu Studio install, so the projects follow Bambu's own updates.
 - `plate_D_1_full.3mf`: 1 full riser, centred (test print).
