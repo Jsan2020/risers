@@ -15,7 +15,7 @@ def clean(name):
         ImageDraw.floodfill(im,xy,255,thresh=12)
     return ImageReader(im)
 # one sheet per filament colour: python bluebytes_art.py --color velvet-pink
-COLORS={"arctic-white":("Arctic White","#FFFFFF"),"velvet-pink":("Velvet Pink","#C9748F")}
+COLORS={"arctic-white":("Arctic White","#FFFFFF"),"velvet-pink":("Velvet Pink","#FABBCB")}
 import argparse
 _ap=argparse.ArgumentParser();_ap.add_argument("--color",choices=COLORS,default="arctic-white");COLOR_KEY=_ap.parse_args().color
 OUT=os.path.join(HERE,"output",f"bluebytes-bedrock-v1-stickers-{COLOR_KEY}.pdf")
