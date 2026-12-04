@@ -17,7 +17,8 @@ Avery 18126 (two 8.5" x 5.5" labels per Letter sheet). One sheet covers one box.
 ## Run
 ```
 pip install -r requirements.txt
-python bluebytes_art.py   # artwork -> output/bluebytes-bedrock-v1-stickers.pdf
+python bluebytes_art.py                       # Arctic White -> output/bluebytes-bedrock-v1-stickers-arctic-white.pdf
+python bluebytes_art.py --color velvet-pink  # Velvet Pink  -> output/bluebytes-bedrock-v1-stickers-velvet-pink.pdf
 python cut_layout.py      # blank cut lines only
 ```
 Print at 100% / Actual size. The back uses `images/bedrock_riser_bw.png` and `images/bedrock_stack_30_bw.png` from this repo.

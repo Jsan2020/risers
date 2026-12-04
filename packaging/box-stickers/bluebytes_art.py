@@ -14,8 +14,12 @@ def clean(name):
     for xy in ((0,0),(im.width-1,0),(0,im.height-1),(im.width-1,im.height-1)):
         ImageDraw.floodfill(im,xy,255,thresh=12)
     return ImageReader(im)
-OUT=os.path.join(HERE,"output","bluebytes-bedrock-v1-stickers.pdf")
-c=canvas.Canvas(OUT,pagesize=letter);c.setTitle("BlueBytes Bedrock V1 box stickers")
+# one sheet per filament colour: python bluebytes_art.py --color velvet-pink
+COLORS={"arctic-white":("Arctic White","#FFFFFF"),"velvet-pink":("Velvet Pink","#C9748F")}
+import argparse
+_ap=argparse.ArgumentParser();_ap.add_argument("--color",choices=COLORS,default="arctic-white");COLOR_KEY=_ap.parse_args().color
+OUT=os.path.join(HERE,"output",f"bluebytes-bedrock-v1-stickers-{COLOR_KEY}.pdf")
+c=canvas.Canvas(OUT,pagesize=letter);c.setTitle(f"BlueBytes Bedrock V1 box stickers - {COLORS[COLOR_KEY][0]}")
 
 def logo(cx,cy,size,align="c",c1=None,c2=None):
     """BlueBytes: "Blue" in navy, "Bytes" in blue (c1/c2 override, e.g. on a navy background). align c / l / r at cx"""
@@ -27,7 +31,7 @@ def logo(cx,cy,size,align="c",c1=None,c2=None):
 
 # what's in the box comes first on every sticker; the company name always sits small at the bottom right of the content
 PRODUCT="Bedrock v1.0";KIND="Card Risers"
-COLOR_NAME="Arctic White";COLOR_FILL=HexColor("#FFFFFF")
+COLOR_NAME=COLORS[COLOR_KEY][0];COLOR_FILL=HexColor(COLORS[COLOR_KEY][1])
 
 def colour(x,y,size):
     """filament-box style colour: a swatch circle (black outline, filled with the colour) centred over the name;
