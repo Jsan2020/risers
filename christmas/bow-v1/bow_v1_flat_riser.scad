@@ -26,7 +26,8 @@ bow_bite_x = 1.2;                         // overlap between neighbouring bows
 tall       = 1.06;                        // slight stretch so the tails reach the row below
 join_r     = 0.3;                         // rounds and thickens the joints
 knot_line  = 0.5;
-knot_depth = 0.6;
+knot_depth = 0.68;                        // ring groove depth into the front face (bed side): 0.2 first layer + 4 x 0.12
+white_h    = 0.44;                        // white knot centres: first 3 layers (0.2 + 2 x 0.12), so colour swaps stop after layer 3
 
 // tabs on the lip top, slots in the plate
 tab_len     = 22;
@@ -89,13 +90,18 @@ module bow_cut2d() {
     }
 }
 
+// knot rings and the white centres are on the front face, the one printed against the bed (z = 0)
 module knot_grooves() {
-    translate([0, 0, plate_t - knot_depth]) linear_extrude(knot_depth + 0.5)
+    translate([0, 0, -0.5]) linear_extrude(knot_depth + 0.5)
         at_bows() translate(knot_c * bow_w) difference() {
             circle(r = knot_r * bow_w + knot_line / 2);
             circle(r = knot_r * bow_w - knot_line / 2);
         }
 }
+
+// white inlay: the disc inside each ring, first white_h of the print
+module knot_centres2d() { at_bows() translate(knot_c * bow_w) circle(r = knot_r * bow_w - knot_line / 2, $fn = 64); }
+module white_knots() { linear_extrude(white_h) knot_centres2d(); }
 
 // (y, z) profile of plate + lip + fillet, extruded along x
 module body() {
@@ -150,6 +156,7 @@ module riser() {
         union() { body(); tabs(); }
         translate([0, 0, -1]) linear_extrude(plate_t + 2) bow_cut2d();
         knot_grooves();
+        if (white_knots) translate([0, 0, -0.5]) linear_extrude(white_h + 0.5) knot_centres2d();   // room for the white inlay
         slots();
         if (engrave) {
             tag_text(brand_text, (border_x + left_end) / 2);
@@ -159,8 +166,10 @@ module riser() {
 }
 
 // two boxes over the engraved text areas, in the riser's own coordinates, to load into the slicer as modifiers
-// (ironing is a slicer setting; this just marks where). "riser" | "iron_modifiers"
+// (ironing is a slicer setting; this just marks where). "riser" | "white_knots" | "iron_modifiers"
+// two-colour print: load the riser and white_knots STLs as one object with two parts, white on the knots
 output = "riser";
+white_knots = true;                       // false = single colour, knot centres solid
 module iron_boxes() {
     for (x0 = [border_x + 1, right_beg + 1])
         translate([x0, panel_h - border_top, 0])
@@ -168,4 +177,4 @@ module iron_boxes() {
 }
 
 render_riser = true;
-if (render_riser) { if (output == "iron_modifiers") iron_boxes(); else riser(); }
+if (render_riser) { if (output == "iron_modifiers") iron_boxes(); else if (output == "white_knots") white_knots(); else riser(); }
